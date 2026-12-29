@@ -1,0 +1,34 @@
+离线词库来源与许可
+
+原始数据 ECDICT (https://github.com/skywind3000/ECDICT)
+版本 39cfb9672c0906b63569e0453c2e6abfb9ab182a
+文件 ecdict.csv
+
+六级词库选取全部带 cet6 标签的 5,407 个词条，包含与四级重合的基础词。
+分级依据为开源词典的标注，供学习参考，非考试机构发布的官方考纲。
+常用离线词典另收录 36,162 个常用词及短语，不计入六级词数。
+安卓版扩展词典共收录 566,408 个去重词条，含上述六级词汇、常用词、短语、变形及补充释义。
+本应用合并部分词性、精简释义、规范音标并校订部分词条。义项及读音仅列举常见用法。
+用户笔记按独立来源整理。以下为开源词典的许可声明。
+
+MIT License
+
+Copyright (c) 2025 Linwei
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

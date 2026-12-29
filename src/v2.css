@@ -1,0 +1,53 @@
+.startRow{position:absolute;bottom:7.2%;left:5%;width:90%;height:22%;display:flex;gap:10px;min-height:43px}
+.startRow .start,.startRow .white{position:static;min-height:0;width:auto;height:100%;font-size:16px;padding:5px 7px;gap:6px;white-space:nowrap}
+.startRow .start{flex:1.5;letter-spacing:0}.startRow .white{flex:1;background:#fffffff5}
+.home header{gap:5px}.home header .date{margin-right:3px}
+.sort button{padding-inline:12px}
+.books{display:flex;gap:6px;margin:0 0 15px}
+.books button{flex:1;flex-direction:column;border-radius:15px;gap:4px;font-size:14px;padding:10px 0;background:#eef3ee;color:#50675d}
+.books button.chosen{background:#125e49;color:white}.books .chosen small{color:#c4efd9}
+.books small{font-size:14px;font-weight:750}
+.libraryBanner{display:block;padding:14px 16px 16px}
+.libraryBanner .split b{flex:1;font-size:17px}.libraryBanner .split span{font-size:14px}
+.libraryBanner .actions{margin-top:12px}
+.libraryBanner .actions button{font-size:15px;border-radius:11px;min-height:42px;padding:8px 7px}
+.notes .listCaption{margin:7px 0 10px}
+.wordLine em{font:700 13px Nunito,sans-serif;color:#a46511;margin:0 3px}
+.tags{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:6px 0}
+.tags span{font-size:12px;font-weight:700;background:#e1f5ea;color:#117252;border-radius:5px;padding:2px 6px}
+.tags .cet{background:#e3effe;color:#28517f}.tags .lex{background:#f0f2f0;color:#58706b}
+.tags .star{color:#955a07;background:#fff2d3}.tags .learned{color:#65469b;background:#efeafe}
+.detailActions{margin:16px 0 8px;flex-wrap:wrap}
+.starBar{display:flex;align-items:center;border-radius:24px;border:1px solid #d8e8de;overflow:hidden;background:#fff}
+.starBar button,.starBar button:disabled{min-width:40px;min-height:40px;color:#65786c}
+.starBar .mark{font-size:14px;font-weight:800;gap:4px;padding:0 8px}
+.starBar.collected{background:#fff4da;border-color:#f9e5b7}.starBar.collected button{color:#95600c}.starBar.collected .mark svg{fill:#ffc44e}
+.starBar button:disabled{opacity:.4}
+.wordHeading strong{min-width:0;overflow-wrap:anywhere}
+.quiz .feedback{scroll-margin-bottom:84px}
+.voiceLine{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);gap:8px;font-size:15px}
+.voiceLine .toggle button{min-height:34px}.voiceLine input{accent-color:var(--green);height:32px;appearance:auto;flex:1}
+.find .search{margin-top:0;gap:9px}.find .search button{min-height:46px}
+.hit{display:flex;align-items:center;padding-right:10px}
+.hit+.hit,.suggest{border-top:1px solid var(--border)}
+.hit .wordLine{flex:1;min-width:0}.hit .iconBtn{background:#eaf7ee;color:var(--green)}
+.hit .positive{background:transparent}
+.hit .wordLine>div:last-child{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.find .popular{display:flex;flex-wrap:wrap;gap:8px}.popular button{font-size:15px;padding:5px 12px;max-width:100%;overflow-wrap:anywhere}
+.find .external{margin-top:16px}.suggest{font-size:14px;background:#f2f6f3;color:#5c776c;padding:10px 16px}
+.overview{padding:18px;background:linear-gradient(155deg,#ddf7e8,white 55%);border-radius:22px}
+.overview h2{font-size:31px;font-weight:900;color:#105e48}.overview .metrics{margin-top:15px;padding-top:12px}
+.overview .metrics div{flex:1;font-size:13px}.overview .metrics strong{font-size:21px}
+.timeGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.timeGrid b{font-size:13px}
+.stats .chart{padding:16px 6px;margin:0}.stats .chart>div{font-size:11px;max-width:14%}
+.stats .chart span{background:#97d4b2}.stats .chart>div:last-child span{background:var(--green)}
+.sheet footer{flex-shrink:0}.sheet header{flex-shrink:0}
+@media(max-width:360px){
+.startRow .start,.startRow .white{font-size:14px;gap:4px}
+.books button{font-size:13px}.detailActions{gap:3px}.starBar button{min-width:35px}
+.voiceLine .toggle button,.sort button{padding-inline:8px}
+.home header .date{font-size:12px}.home header{gap:0}
+}
+@media(max-height:440px){.sheet{max-height:98%}.sheet header{min-height:46px}.sheet footer{padding-top:5px}.sheet{padding-bottom:8px}}
+

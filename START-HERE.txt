@@ -1,0 +1,53 @@
+﻿词页 2.0   |   电脑本地项目
+============================
+
+先把整个 ZIP 解压到一个新文件夹，例如 Windows 的 D:\Projects 或 Mac 的 ~/Projects。
+不要直接在压缩包里运行或编辑文件。
+
+一、直接在电脑上使用
+
+双击 Ciye.html，选 Chrome、Edge 或其他现代浏览器。页面内置常用词典、六级词库和个人错题，
+无需安装 Android Studio。安卓的 56 万条扩展词典、拍照识别和应用内 GPT 需要手机上的 APK。
+
+浏览器如果限制本地 HTML，且电脑装有 Python 3，可在 Ciye 文件夹打开终端。
+  Windows     py -3 tools\desktop.py
+  macOS/Linux python3 tools/desktop.py
+将自动打开 http://127.0.0.1:17683/ ，按 Ctrl+C 结束。此服务仅响应本机请求。
+
+电脑版进度保存在当前浏览器中。双击文件和本机网址的进度彼此独立。
+换路径、切换打开方式、清理浏览器或换设备前，先在「我的」里导出学习备份。
+手机上的新学习进度需自行从手机原应用导出，再在电脑的「AI 导入 → 导入文件」恢复。
+普通词包只合并词条，恢复完整备份会替换目标端的学习记录。
+
+二、在本机接着开发
+
+在 Codex 桌面应用切换到本地环境，选择打开本地文件夹，选中包含本文件和 settings.gradle
+的 Ciye 文件夹。用 Android Studio 或 VS Code 也打开同一文件夹。目录已包含本地 Git 历史。
+聊天记录留在原对话中。README.md 记录了技术栈、构建要求、功能和测试命令。
+
+  app/                      Android 工程，含可直接构建的静态资源和扩展词典
+  src/                      学习界面、翻页阅读、计时、发音、查词和复习逻辑
+  data/                     六级、常用词、例句、手写笔记转录及许可证
+  tools/ 与 tests/          生成、打包和测试脚本
+  sites/ciye-sync/          私人词包交接页及独立的 Git 历史，未带远端登录凭据
+  output/                   安装包（完整版）、笔记词包、截图、使用说明、测试报告
+
+新电脑第一次同步工程可能需要联网下载 Gradle 和依赖。已提供 Gradle Wrapper，使用 JDK 17
+和 Android SDK 35。Android Studio 中同步工程后即可构建。Windows 终端可运行
+gradlew.bat :app:assembleDebug，macOS/Linux 可运行 sh gradlew :app:assembleDebug。
+改动 src 或 data 后要重新生成静态资源。按 README.md 安装 Node.js、Python，执行 npm ci、
+npm run build、python3 tools/offline.py。运行测试还需安装 Playwright 和 Chromium。
+Windows 请先在 PowerShell 中运行 $env:PYTHONUTF8="1"，并用 py -3 代替 python3。构建 Linux 发布脚本需要 Bash 和对应平台工具。
+请在空白模拟器上测试本地调试包，避免与手机已安装的发布版冲突。
+
+三、保管项目
+
+这是独立副本。云端和电脑上的后续改动不会自动同步。手写照片已整理成词条，
+包中不包含照片原图、手机私有数据、API 密钥、签名私钥或机器专用的 SDK 和缓存。
+请勿把含有个人错题的项目直接公开。
+
+安装已签名的 2.0 APK 无需私钥。要从电脑发布可覆盖原应用的后续版本，
+还要安全转移原发布签名，不能使用新生成的签名代替。原签名仅存于原云电脑的
+/workspace/.keys 目录，已从本工程排除。请将签名材料单独放在私有安全位置，
+不要加入 Git、上传到网站、写入聊天或随普通项目文件分发。
+若仅在电脑上查阅、学习和开发，无需取回发布签名。

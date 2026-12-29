@@ -1,0 +1,1 @@
+{"name":"ciye-android","private":true,"version":"2.0.0","scripts":{"build":"python3 tools/prepare.py && node tools/build.mjs","test":"node tests/study.cjs && node tests/session.cjs && node tests/ui.cjs && node tests/upgrade.cjs"},"devDependencies":{"@fontsource-variable/nunito-sans":"^5.2.5","esbuild":"^0.25.4","lucide-static":"^0.468.0"}}
