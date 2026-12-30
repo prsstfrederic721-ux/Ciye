@@ -4,12 +4,34 @@
 先把整个 ZIP 解压到一个新文件夹，例如 Windows 的 D:\Projects 或 Mac 的 ~/Projects。
 不要直接在压缩包里运行或编辑文件。
 
-一、直接在电脑上使用
+一、先确认 ZIP 类型，再在电脑上使用
 
-双击 Ciye.html，选 Chrome、Edge 或其他现代浏览器。页面内置常用词典、六级词库和个人错题，
+A. GitHub 原始码 ZIP（Code → Download ZIP）或克隆仓库：
+   公开源码不包含已生成的 Ciye.html、output/、APK、私人词包交接目录或预制 Android 资源。
+   仅构建电脑版需要 Node.js 20+、Python 3.11+，无需 JDK 或 Android SDK。
+   在包含 package.json 的项目根目录打开终端，依次执行：
+
+     npm ci
+     npm run build
+     python3 tools/offline.py
+
+   Windows 使用 PowerShell 时，先运行 $env:PYTHONUTF8="1"，
+   并确认 python3 --version 和 cmd /c python3 --version 都能调用 Python 3.11+。
+   npm run build 内部直接调用 python3，仅用 py -3 或设置 PowerShell 别名不能代替。
+   如 python3 不可用，请配置可从子进程调用的 Python 3 命令
+   （PATH 或已安装 Python 的应用执行别名），或在 WSL 中安装依赖后构建。
+   成功后会生成 Ciye.html 和 output/Ciye-offline.html。
+
+B. 已生成的本机交接 ZIP（另行获取）：
+   如已包含 Ciye.html，解压后可以直接使用，不必重新生成。
+   交接 ZIP 与公开源码 ZIP 不同，请勿公开分享包含个人错题或备份的交接包。
+
+双击已生成的 Ciye.html 或 output/Ciye-offline.html，选 Chrome、Edge 或其他现代浏览器。
+页面内置常用词典、六级词库及该构建所含的词单（公开源码仅含脱敏示例），
 无需安装 Android Studio。安卓的 56 万条扩展词典、拍照识别和应用内 GPT 需要手机上的 APK。
 
-浏览器如果限制本地 HTML，且电脑装有 Python 3，可在 Ciye 文件夹打开终端。
+浏览器如果限制本地 HTML，且电脑装有 Python 3，请先确认上述 HTML 已生成，再在 Ciye 文件夹打开终端。
+本机服务仅提供已生成的页面，不会构建 HTML。
   Windows     py -3 tools\desktop.py
   macOS/Linux python3 tools/desktop.py
 将自动打开 http://127.0.0.1:17683/ ，按 Ctrl+C 结束。此服务仅响应本机请求。
@@ -22,27 +44,29 @@
 二、在本机接着开发
 
 在 Codex 桌面应用切换到本地环境，选择打开本地文件夹，选中包含本文件和 settings.gradle
-的 Ciye 文件夹。用 Android Studio 或 VS Code 也打开同一文件夹。目录已包含本地 Git 历史。
+的 Ciye 文件夹。用 Android Studio 或 VS Code 也打开同一文件夹。克隆仓库或已包含 Git 历史的交接包可以继续使用原 Git 历史；GitHub 原始码 ZIP 不含 Git 历史。
 聊天记录留在原对话中。README.md 记录了技术栈、构建要求、功能和测试命令。
 
-  app/                      Android 工程，含可直接构建的静态资源和扩展词典
+  app/                      Android 工程（预制静态资源、扩展词典需生成或由交接包提供）
   src/                      学习界面、翻页阅读、计时、发音、查词和复习逻辑
   data/                     六级、常用词、例句、手写笔记转录及许可证
   tools/ 与 tests/          生成、打包和测试脚本
-  sites/ciye-sync/          私人词包交接页及独立的 Git 历史，未带远端登录凭据
-  output/                   安装包（完整版）、笔记词包、截图、使用说明、测试报告
+  sites/ciye-sync/          私人交接页（仅交接包，非公开源码）
+  output/                   构建输出（仅生成后或已生成的交接包提供）
 
 新电脑第一次同步工程可能需要联网下载 Gradle 和依赖。已提供 Gradle Wrapper，使用 JDK 17
-和 Android SDK 35。Android Studio 中同步工程后即可构建。Windows 终端可运行
+和 Android SDK 35。公开源码需先按 README.md 生成 Android 资源（包括扩展词典）；
+如使用已包含资源的交接包，Android Studio 中同步工程后即可构建。Windows 终端可运行
 gradlew.bat :app:assembleDebug，macOS/Linux 可运行 sh gradlew :app:assembleDebug。
 改动 src 或 data 后要重新生成静态资源。按 README.md 安装 Node.js、Python，执行 npm ci、
 npm run build、python3 tools/offline.py。运行测试还需安装 Playwright 和 Chromium。
-Windows 请先在 PowerShell 中运行 $env:PYTHONUTF8="1"，并用 py -3 代替 python3。构建 Linux 发布脚本需要 Bash 和对应平台工具。
+Windows 的构建要求见上文 A；仅独立运行 Python 脚本时可以使用 py -3。构建 Linux 发布脚本需要 Bash 和对应平台工具。
 请在空白模拟器上测试本地调试包，避免与手机已安装的发布版冲突。
 
 三、保管项目
 
-这是独立副本。云端和电脑上的后续改动不会自动同步。手写照片已整理成词条，
+这是独立副本。云端和电脑上的后续改动不会自动同步。公开源码中的个人词单已脱敏；
+私人本机交接包中的手写照片已整理成词条，
 包中不包含照片原图、手机私有数据、API 密钥、签名私钥或机器专用的 SDK 和缓存。
 请勿把含有个人错题的项目直接公开。
 

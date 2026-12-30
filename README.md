@@ -11,9 +11,28 @@
 
 ---
 
+## 电脑端快速开始
+
+请先确认下载的是哪一种 ZIP：
+
+- **GitHub 原始码 ZIP（Code → Download ZIP）或克隆的仓库：** 公开源码不包含已生成的 `Ciye.html`、`output/`、APK、本机交接 ZIP 中的私人词包及预制 Android 资源。先解压或克隆到本机目录，再生成浏览器版。
+- **已生成的本机交接 ZIP（另行获取）：** 如果其中已有 `Ciye.html`，解压后可直接在 Chrome、Edge 等现代浏览器打开，无需重新构建。不要把含个人错题或备份的交接包公开分享。
+
+从 GitHub 源码生成电脑版只需 Node.js 20+、Python 3.11+，不需要 JDK 或 Android SDK。在包含 `package.json` 的项目根目录运行：
+
+```bash
+npm ci
+npm run build
+python3 tools/offline.py
+```
+
+Windows 的 PowerShell 中请先设置 `$env:PYTHONUTF8="1"`，并确认 `python3 --version` 和 `cmd /c python3 --version` 都能调用已安装的 Python 3.11+。构建脚本内部直接调用 `python3`，仅能运行 `py -3` 或仅设置 PowerShell 别名并不足够；若 `python3` 不可用，请配置可从子进程调用的 Python 3 命令（PATH 或已安装 Python 的应用执行别名），或在 WSL 中安装所需依赖后执行上述命令。
+
+成功生成 `Ciye.html` 和 `output/Ciye-offline.html` 后，双击其中任一个打开。如果浏览器限制本地 HTML，请在生成文件后运行 `python3 tools/desktop.py`（Windows 也可用 `py -3 tools\desktop.py`），访问本机地址 `http://127.0.0.1:17683/`。该脚本仅提供已生成的页面，不会替你构建 HTML。
+
 ## 安装与升级
 
-适用于 Android 8.0 及以上。已有 1.0 的手机，先在原应用「设置 → 导出学习备份」，再打开 Ciye.apk 选择更新。保留原应用，卸载会删除本机进度。无需注册。语音依赖手机上的文字转语音引擎，建议使用近期版本的 Android System WebView。
+适用于 Android 8.0 及以上。以下安装与升级操作需要已打包的 APK；GitHub 原始码 ZIP 不含 APK。已有 1.0 的手机，先在原应用「设置 → 导出学习备份」，再打开 Ciye.apk 选择更新。保留原应用，卸载会删除本机进度。无需注册。语音依赖手机上的文字转语音引擎，建议使用近期版本的 Android System WebView。
 
 从 1.0 首次升级时，应用会在本机保留升级前的记录。只要旧版记录完好，可继续之前未做完的练习。在「设置 → 恢复升级前的记录」可回到快照中的学习进度。恢复会覆盖当前进度，请先导出一份当前备份。新版备份包含词条、答题历史、未完成练习、收藏、计时、搜索历史、书签和阅读设置，请妥善保管。备份不含 API 密钥、照片或对话。若系统回收或关闭网页组件，故障页允许重试和导出已有记录。
 
@@ -53,7 +72,7 @@
 
 ## 构建与验证
 
-需要 Node.js 20+、Python 3.11+、JDK 17、Android SDK 35 和 build-tools 35.0.0。设置 `ANDROID_HOME` 和 `JAVA_HOME`，执行 `npm ci` 后执行 `bash tools/release.sh`。源码包内含预制词典及静态资源。若缺少 `large.pack`，发布脚本会用 `tools/large_dict.py` 读取并校验 ECDICT 数据后重建。首次自行打包会在 `.keys` 生成本地签名。源码包不含发布私钥。
+需要 Node.js 20+、Python 3.11+、JDK 17、Android SDK 35 和 build-tools 35.0.0。设置 `ANDROID_HOME` 和 `JAVA_HOME`，执行 `npm ci` 后执行 `bash tools/release.sh`。已生成的本机交接包可包含预制词典及静态资源；公开源码下载不含预制 Android 资源，需在构建时生成。若缺少 `large.pack`，发布脚本会用 `tools/large_dict.py` 读取并校验 ECDICT 数据后重建。首次自行打包会在 `.keys` 生成本地签名。源码包不含发布私钥。
 
 验收命令如下（先安装 Playwright 并将 `CHROMIUM` 指向可用的 Chromium）：
 
